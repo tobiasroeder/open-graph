@@ -206,58 +206,38 @@ class OpenGraph
         return $this->tag;
     }
 
-
     public function render(): string
     {
         $metaTags = [];
 
-        if (null !== $this->title) {
-            $metaTags[] = $this->metaTemplate('og:title', $this->title);
-        }
-        if (null !== $this->description) {
-            $metaTags[] = $this->metaTemplate('og:description', $this->description);
-        }
-        if (null !== $this->image) {
-            $metaTags[] = $this->metaTemplate('og:image', $this->image);
-        }
-        if (null !== $this->imageAlt) {
-            $metaTags[] = $this->metaTemplate('og:image:alt', $this->imageAlt);
-        }
-        if (null !== $this->imageWidth) {
-            $metaTags[] = $this->metaTemplate('og:image:width', $this->imageWidth);
-        }
-        if (null !== $this->imageHeight) {
-            $metaTags[] = $this->metaTemplate('og:image:height', $this->imageHeight);
-        }
-        if (null !== $this->url) {
-            $metaTags[] = $this->metaTemplate('og:url', $this->url);
-        }
-        if (null !== $this->type) {
-            $metaTags[] = $this->metaTemplate('og:type', $this->type);
-        }
-        if (null !== $this->siteName) {
-            $metaTags[] = $this->metaTemplate('og:site_name', $this->siteName);
-        }
-        if (null !== $this->locale) {
-            $metaTags[] = $this->metaTemplate('og:locale', $this->locale);
-        }
-        if (null !== $this->publishedTime) {
-            $metaTags[] = $this->metaTemplate('article:published_time', $this->publishedTime);
-        }
-        if (null !== $this->modifiedTime) {
-            $metaTags[] = $this->metaTemplate('article:modified_time', $this->modifiedTime);
-        }
-        if (null !== $this->author) {
-            $metaTags[] = $this->metaTemplate('article:author', $this->author);
-        }
-        if (null !== $this->section) {
-            $metaTags[] = $this->metaTemplate('article:section', $this->section);
-        }
-        if (null !== $this->tag) {
-            $metaTags[] = $this->metaTemplate('article:tag', $this->tag);
+        foreach ($this->getMetaTagsConfig() as [$property, $value]) {
+            if (null !== $value) {
+                $metaTags[] = $this->metaTemplate($property, $value);
+            }
         }
 
         return \implode($this->newLine ? PHP_EOL : '', $metaTags);
+    }
+
+    private function getMetaTagsConfig(): array
+    {
+        return [
+            ['og:title', $this->title],
+            ['og:description', $this->description],
+            ['og:image', $this->image],
+            ['og:image:alt', $this->imageAlt],
+            ['og:image:width', $this->imageWidth],
+            ['og:image:height', $this->imageHeight],
+            ['og:url', $this->url],
+            ['og:type', $this->type],
+            ['og:site_name', $this->siteName],
+            ['og:locale', $this->locale],
+            ['article:published_time', $this->publishedTime],
+            ['article:modified_time', $this->modifiedTime],
+            ['article:author', $this->author],
+            ['article:section', $this->section],
+            ['article:tag', $this->tag],
+        ];
     }
 
     private function metaTemplate(string $property, string|int $content): string
