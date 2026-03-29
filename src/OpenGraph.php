@@ -260,9 +260,9 @@ class OpenGraph
         return \implode($this->newLine ? PHP_EOL : '', $metaTags);
     }
 
-    private function metaTemplate(string $property, string $content): string
+    private function metaTemplate(string $property, string|int $content): string
     {
-        return sprintf('<meta property="%s" content="%s">', $property, htmlspecialchars($content, ENT_QUOTES));
+        return sprintf('<meta property="%s" content="%s">', $property, htmlspecialchars((string) $content, ENT_QUOTES));
     }
 
     private function validISO8601Date(string $value): bool
