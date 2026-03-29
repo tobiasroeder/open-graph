@@ -267,21 +267,12 @@ class OpenGraph
 
     private function validISO8601Date(string $value): bool
     {
-        $formats = [
-            'Y-m-d\TH:i:s\Z',
-            'Y-m-d\TH:i:sP',
-            'Y-m-d\TH:i:s.u\Z',
-            'Y-m-d\TH:i:s.uP',
-            'Y-m-d',
-        ];
+        $dateTime = \DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $value);
+        return $dateTime && $dateTime->format('Y-m-d\TH:i:s\Z') === $value;
+    }
 
-        foreach ($formats as $format) {
-            $dt = \DateTime::createFromFormat($format, $value);
-            if ($dt && $dt->format($format) === $value) {
-                return true;
-            }
-        }
-
-        return false;
+    public static function formatISO8601(\DateTime $date): string
+    {
+        return $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
     }
 }
