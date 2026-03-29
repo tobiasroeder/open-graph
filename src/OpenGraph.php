@@ -19,7 +19,7 @@ class OpenGraph
     private ?string $modifiedTime = null;
     private ?string $author = null;
     private ?string $section = null;
-    private ?string $tag = null;
+    private array $tags = [];
 
     public function __toString()
     {
@@ -195,15 +195,21 @@ class OpenGraph
         return $this->section;
     }
 
-    public function setTag(string $tag): OpenGraph
+    public function addTag(string $tag): OpenGraph
     {
-        $this->tag = $tag;
+        $this->tags[] = $tag;
         return $this;
     }
 
-    public function getTag(): ?string
+    public function setTags(string ...$tags): OpenGraph
     {
-        return $this->tag;
+        $this->tags = $tags;
+        return $this;
+    }
+
+    public function getTags(): array
+    {
+        return $this->tags;
     }
 
     public function render(): string
@@ -214,6 +220,10 @@ class OpenGraph
             if (null !== $value) {
                 $metaTags[] = $this->metaTemplate($property, $value);
             }
+        }
+
+        foreach ($this->tags as $tag) {
+            $metaTags[] = $this->metaTemplate('article:tag', $tag);
         }
 
         return \implode($this->newLine ? PHP_EOL : '', $metaTags);
@@ -236,7 +246,6 @@ class OpenGraph
             ['article:modified_time', $this->modifiedTime],
             ['article:author', $this->author],
             ['article:section', $this->section],
-            ['article:tag', $this->tag],
         ];
     }
 
