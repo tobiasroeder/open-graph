@@ -8,6 +8,9 @@ class OpenGraph
     private ?string $title = null;
     private ?string $description = null;
     private ?string $image = null;
+    private ?string $imageAlt = null;
+    private ?int $imageWidth = null;
+    private ?int $imageHeight = null;
     private ?string $url = null;
     private ?string $type = null;
     private ?string $siteName = null;
@@ -61,6 +64,40 @@ class OpenGraph
     {
         return $this->image;
     }
+
+    public function setImageAlt(string $imageAlt): OpenGraph
+    {
+        $this->imageAlt = $imageAlt;
+        return $this;
+    }
+
+    public function getImageAlt(): ?string
+    {
+        return $this->imageAlt;
+    }
+
+    public function setImageWidth(int $imageWidth): OpenGraph
+    {
+        $this->imageWidth = $imageWidth;
+        return $this;
+    }
+
+    public function getImageWidth(): ?int
+    {
+        return $this->imageWidth;
+    }
+
+    public function setImageHeight(int $imageHeight): OpenGraph
+    {
+        $this->imageHeight = $imageHeight;
+        return $this;
+    }
+
+    public function getImageHeight(): ?int
+    {
+        return $this->imageHeight;
+    }
+
 
     public function setUrl(string $url): OpenGraph
     {
@@ -182,6 +219,15 @@ class OpenGraph
         }
         if (null !== $this->image) {
             $metaTags[] = $this->metaTemplate('og:image', $this->image);
+        }
+        if (null !== $this->imageAlt) {
+            $metaTags[] = $this->metaTemplate('og:image:alt', $this->imageAlt);
+        }
+        if (null !== $this->imageWidth) {
+            $metaTags[] = $this->metaTemplate('og:image:width', $this->imageWidth);
+        }
+        if (null !== $this->imageHeight) {
+            $metaTags[] = $this->metaTemplate('og:image:height', $this->imageHeight);
         }
         if (null !== $this->url) {
             $metaTags[] = $this->metaTemplate('og:url', $this->url);
