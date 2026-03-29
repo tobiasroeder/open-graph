@@ -5,7 +5,7 @@ A compact, type-safe PHP library for generating Open Graph meta tags.
 ## Installation
 
 ```bash
-composer require tobiasroder/opengraph
+composer require tobiasroeder/open-graph
 ```
 
 ## Quick Start
