@@ -1,2 +1,3 @@
-# OpenGraph
-A compact OpenGraph library.
+# Open Graph
+
+A compact Open Graph library.
